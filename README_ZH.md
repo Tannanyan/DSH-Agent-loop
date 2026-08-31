@@ -3,26 +3,26 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="dsh-agent-teams 把一个 DeepSeek Harness 会话变成可协作的多智能体团队">
+  <img src="./assets/readme/hero.svg" width="100%" alt="dsh-agent-loop 把一个 DeepSeek Harness 会话变成可协作的多智能体团队">
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams.svg" alt="npm 版本"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@nanmicoder/dsh-agent-teams.svg" alt="MIT 许可证"></a>
+  <a href="https://www.npmjs.com/package/@tannanyan/dsh-agent-loop"><img src="https://img.shields.io/npm/v/@tannanyan/dsh-agent-loop.svg" alt="npm 版本"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@tannanyan/dsh-agent-loop.svg" alt="MIT 许可证"></a>
   <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness 插件">
 </p>
 
 ## 一句话，拉起一支真正协作的团队
 
-`dsh-agent-teams` 让当前 DeepSeek Harness 会话成为队长：创建可续聊的子 Agent、把目标拆成有依赖的任务，并通过直达消息协调成员工作。
+`dsh-agent-loop` 让当前 DeepSeek Harness 会话成为队长：创建可续聊的子 Agent、把目标拆成有依赖的任务，并通过直达消息协调成员工作。
 
 你只需用自然语言提出目标。插件会提供团队协议、9 个协作工具、持久化状态和实时 Web UI，不需要额外的 Workflow 引擎。
 
 <p align="center">
-  <img src="./assets/ui.png" width="100%" alt="DeepSeek Harness 对话与 AgentTeams 实时活动面板，展示成员、任务依赖和回报">
+  <img src="./assets/ui.png" width="100%" alt="DeepSeek Harness 对话与 DSH-Agent-loop 实时活动面板，展示成员、任务依赖和回报">
 </p>
 
-## 为什么需要 AgentTeams？
+## 为什么需要 DSH-Agent-loop？
 
 | 能力 | 带来的变化 |
 | --- | --- |
@@ -42,13 +42,13 @@
 ### npm
 
 ```sh
-dsh plugin --profile web add @nanmicoder/dsh-agent-teams
+dsh plugin --profile web add @tannanyan/dsh-agent-loop
 ```
 
 ### GitHub `main`
 
 ```sh
-dsh plugin --profile web add 'git+https://github.com/NanmiCoder/dsh-agent-teams.git#main'
+dsh plugin --profile web add 'git+https://github.com/Tannanyan/DSH-Agent-loop.git#main'
 ```
 
 检查组合配置、重启 DSH，然后刷新 Web UI：
@@ -60,7 +60,7 @@ dsh web
 
 接着直接用自然语言拉团队：
 
-> 使用 AgentTeams 审查 v0.5.3 之后的提交，分别从性能、安全和产品角度分工，最后输出一份汇总报告。
+> 使用 DSH-Agent-loop 审查 v0.5.3 之后的提交，分别从性能、安全和产品角度分工，最后输出一份汇总报告。
 
 ## 工作方式
 
@@ -71,16 +71,16 @@ dsh web
 5. 成员执行任务、更新状态，并直接向队长或其他成员汇报。
 6. 队长汇总结果，随后归档完整团队记录。
 
-团队状态保存在 `<workspace>/.agent-teams/`；Web 面板读取这份磁盘真相，并与实时子 Agent 活动合并展示。
+团队状态保存在 `<workspace>/.dsh-agent-loop/`；Web 面板读取这份磁盘真相，并与实时子 Agent 活动合并展示。
 
 ## 配置
 
 默认配置可以直接使用。受信任的 Profile 可以覆盖成员行为：
 
 ```yaml
-- id: agent-teams
+- id: dsh-agent-loop
   config:
-    stateDir: .agent-teams
+    stateDir: .dsh-agent-loop
     memberProvider: spawn
     memberModel: deepseek-v4
     memberMaxDepth: 1
@@ -101,7 +101,7 @@ dsh web
 仓库同时提供开放 Agent Skills 包 [`dsh-plugin-development`](./skills/dsh-plugin-development/SKILL.md)：
 
 ```sh
-npx skills add NanmiCoder/dsh-agent-teams --skill dsh-plugin-development
+npx skills add Tannanyan/DSH-Agent-loop --skill dsh-plugin-development
 ```
 
 ## 文档
@@ -123,4 +123,4 @@ pnpm verify
 
 ## 许可证
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) · [派生与归属说明](./NOTICE)

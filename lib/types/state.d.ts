@@ -4,13 +4,13 @@
  * State lives on disk under `<workspace>/<stateDir>/<teamId>/`:
  * - `team.json` — the durable {@link TeamState} record
  * - `inbox/<agentKey>.jsonl` — one JSONL mailbox per agent (`captain` or a
- *   member name), mirroring the Claude Code AgentTeams mailbox layout
+ *   member name), mirroring the Claude Code multi-agent mailbox layout
  *
  * All mutations run through an in-process per-team queue so read-modify-write
  * stays serial; `fs/promises` is used directly because the plugin owns this
  * bookkeeping (host-plane state, like session persistence) and the abstract
  * `fs` service offers no directory deletion.
- * @module dsh-agent-teams/state
+ * @module dsh-agent-loop/state
  */
 import type { TaskStatus, TeamMessage, TeamState, TeamTask } from './types.ts';
 /** Mailbox key of the captain. */

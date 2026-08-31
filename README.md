@@ -3,26 +3,26 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="dsh-agent-teams turns one DeepSeek Harness session into a coordinated multi-agent team">
+  <img src="./assets/readme/hero.svg" width="100%" alt="dsh-agent-loop turns one DeepSeek Harness session into a coordinated multi-agent team">
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@nanmicoder/dsh-agent-teams"><img src="https://img.shields.io/npm/v/@nanmicoder/dsh-agent-teams.svg" alt="npm version"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@nanmicoder/dsh-agent-teams.svg" alt="MIT license"></a>
+  <a href="https://www.npmjs.com/package/@tannanyan/dsh-agent-loop"><img src="https://img.shields.io/npm/v/@tannanyan/dsh-agent-loop.svg" alt="npm version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@tannanyan/dsh-agent-loop.svg" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-202724" alt="DeepSeek Harness plugin">
 </p>
 
 ## One prompt. A working team.
 
-`dsh-agent-teams` turns the current DeepSeek Harness session into a captain that can assemble durable sub-agents, split a goal into dependency-aware tasks, and coordinate work through direct messages.
+`dsh-agent-loop` turns the current DeepSeek Harness session into a captain that can assemble durable sub-agents, split a goal into dependency-aware tasks, and coordinate work through direct messages.
 
 Ask in natural language. The plugin provides the team protocol, nine coordination tools, persistent state, and a live Web UI—without requiring a separate workflow engine.
 
 <p align="center">
-  <img src="./assets/ui.png" width="100%" alt="DeepSeek Harness conversation with the AgentTeams live activity panel, members, tasks, dependencies, and reports">
+  <img src="./assets/ui.png" width="100%" alt="DeepSeek Harness conversation with the DSH-Agent-loop live activity panel, members, tasks, dependencies, and reports">
 </p>
 
-## Why AgentTeams?
+## Why DSH-Agent-loop?
 
 | Capability | What it changes |
 | --- | --- |
@@ -42,13 +42,13 @@ Choose either plugin source.
 ### npm
 
 ```sh
-dsh plugin --profile web add @nanmicoder/dsh-agent-teams
+dsh plugin --profile web add @tannanyan/dsh-agent-loop
 ```
 
 ### GitHub `main`
 
 ```sh
-dsh plugin --profile web add 'git+https://github.com/NanmiCoder/dsh-agent-teams.git#main'
+dsh plugin --profile web add 'git+https://github.com/Tannanyan/DSH-Agent-loop.git#main'
 ```
 
 Validate the composed profile, restart DSH, and refresh the Web UI:
@@ -60,7 +60,7 @@ dsh web
 
 Then ask for a team directly:
 
-> Use AgentTeams to review the commits after v0.5.3 from performance, security, and product perspectives. Return one consolidated report.
+> Use DSH-Agent-loop to review the commits after v0.5.3 from performance, security, and product perspectives. Return one consolidated report.
 
 ## How it works
 
@@ -71,16 +71,16 @@ Then ask for a team directly:
 5. Members work, update task state, and report directly to the captain or one another.
 6. The captain presents the combined result, then archives the complete team record.
 
-Team state is stored under `<workspace>/.agent-teams/`; the Web panel reads that disk truth and combines it with live sub-agent activity.
+Team state is stored under `<workspace>/.dsh-agent-loop/`; the Web panel reads that disk truth and combines it with live sub-agent activity.
 
 ## Configuration
 
 Defaults work without extra setup. A trusted profile can override member behavior:
 
 ```yaml
-- id: agent-teams
+- id: dsh-agent-loop
   config:
-    stateDir: .agent-teams
+    stateDir: .dsh-agent-loop
     memberProvider: spawn
     memberModel: deepseek-v4
     memberMaxDepth: 1
@@ -101,7 +101,7 @@ See [docs/usage.md](./docs/usage.md) for the full tool reference, state model, W
 The repository also ships the open Agent Skills package [`dsh-plugin-development`](./skills/dsh-plugin-development/SKILL.md):
 
 ```sh
-npx skills add NanmiCoder/dsh-agent-teams --skill dsh-plugin-development
+npx skills add Tannanyan/DSH-Agent-loop --skill dsh-plugin-development
 ```
 
 ## Documentation
@@ -123,4 +123,4 @@ pnpm verify
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) · [Attribution notice](./NOTICE)

@@ -1,30 +1,30 @@
 /**
- * AgentTeams for DeepSeek Harness.
+ * DSH-Agent-loop for DeepSeek Harness.
  *
- * A host-plane plugin that registers the `agent_teams_*` tools and one usage
+ * A host-plane plugin that registers the `dsh_agent_loop_*` tools and one usage
  * section into the global system prompt. After installation any session can
- * run multi-agent teamwork through natural language (e.g. "use AgentTeams to research X"):
+ * run multi-agent teamwork through natural language (e.g. "use DSH-Agent-loop to research X"):
  * the model creates a team (it becomes the captain), spawns members as
  * durable continuable subagents, breaks the goal into tasks with
  * dependencies, wakes members with messages, relays reports, and collects
  * results.
  *
- * Installation (bundle): `dsh plugin --profile <name> add @nanmicoder/dsh-agent-teams`
+ * Installation (bundle): `dsh plugin --profile <name> add @tannanyan/dsh-agent-loop`
  * (or a local path). The bundle patch mounts this plugin row into the host
  * composition; the tools register into the shared `tools` registry and the
  * usage section into the global system prompt, so the plugin needs no realm.
  *
- * @module dsh-agent-teams
+ * @module dsh-agent-loop
  */
 import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
-export declare const name = "agent-teams";
+export declare const name = "dsh-agent-loop";
 export declare const inject: string[];
 /** Plugin configuration. */
 export interface Config {
     /**
      * State directory name under the captain's workspace; team state lives at
-     * `<workspace>/<stateDir>/<teamId>/` (default `.agent-teams`).
+     * `<workspace>/<stateDir>/<teamId>/` (default `.dsh-agent-loop`).
      */
     stateDir?: string;
     /** `ctx.subagents` provider used to spawn members; must support continuable children and personas (default `spawn`). */

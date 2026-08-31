@@ -1,12 +1,12 @@
 /**
- * The `agent_teams_*` model-facing tools.
+ * The `dsh_agent_loop_*` model-facing tools.
  *
  * The captain (the agent that created the team) orchestrates: members are
  * continuable subagents it spawns and wakes. Members share the same tools and
- * drive their own task state, mirroring the Claude Code AgentTeams flow:
+ * drive their own task state, mirroring the Claude Code multi-agent team flow:
  * create team → add members → create tasks with dependencies → claim/assign →
  * work → report → status → delete.
- * @module dsh-agent-teams/tools
+ * @module dsh-agent-loop/tools
  */
 import type { Context } from '@deepseek-ai/cordis';
 import type { Agent } from '@deepseek-ai/dsh-agent';
@@ -33,8 +33,8 @@ export interface ToolsConfig {
  */
 export declare function steerCaptainReport(captain: Pick<Agent, 'steer'>, from: string, content: string): boolean;
 /**
- * Register every `agent_teams_*` tool into the shared tools registry.
+ * Register every `dsh_agent_loop_*` tool into the shared tools registry.
  * @param ctx - the plugin context (injects `tools`).
  * @param config - resolved tool config.
  */
-export declare function registerAgentTeamsTools(ctx: Context, config: ToolsConfig): void;
+export declare function registerDshAgentLoopTools(ctx: Context, config: ToolsConfig): void;

@@ -5,11 +5,11 @@
  * Members are durable continuable subagents of the captain, so a member keeps
  * its conversation across turns and across harness restarts: the captain
  * wakes it with {@link ctx.subagents.followup}, it works through its turn
- * (updating team state through the `agent_teams_*` tools), and becomes idle
+ * (updating team state through the `dsh_agent_loop_*` tools), and becomes idle
  * again. Its final assistant message is not readable programmatically, so the
  * member persists its report into the captain's mailbox and the task records,
- * which the captain reads through `agent_teams_status`.
- * @module dsh-agent-teams/members
+ * which the captain reads through `dsh_agent_loop_status`.
+ * @module dsh-agent-loop/members
  */
 import type { Context } from '@deepseek-ai/cordis';
 import type { Agent } from '@deepseek-ai/dsh-agent';

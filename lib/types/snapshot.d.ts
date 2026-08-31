@@ -5,7 +5,7 @@
  * durable team files (the truth source) and enrich with live subagent
  * activity, so the panel always reflects the on-disk state even when a model
  * skipped a tool "ritual" (e.g. not calling update_task on completion).
- * @module dsh-agent-teams/snapshot
+ * @module dsh-agent-loop/snapshot
  */
 import type { Context } from '@deepseek-ai/cordis';
 import type { TeamState } from './types.ts';

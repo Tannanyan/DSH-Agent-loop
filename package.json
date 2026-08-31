@@ -1,7 +1,7 @@
 {
-  "name": "@nanmicoder/dsh-agent-teams",
+  "name": "@tannanyan/dsh-agent-loop",
   "version": "0.1.2",
-  "description": "AgentTeams for DeepSeek Harness: multi-agent team collaboration (captain, members, tasks with dependencies, messaging) driven by natural language, with a tree monitor in the web GUI",
+  "description": "DSH-Agent-loop for DeepSeek Harness: multi-agent team collaboration (captain, members, tasks with dependencies, messaging) driven by natural language, with a tree monitor in the web GUI",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -19,31 +19,32 @@
   },
   "files": [
     "lib",
-    "assets/agent-teams",
+    "assets/dsh-agent-loop",
     "assets/readme",
+    "LICENSE",
+    "NOTICE",
     "cordis.patch.yml",
     "README.md",
     "README_ZH.md"
   ],
   "license": "MIT",
   "author": {
-    "name": "程序员阿江 (Relakkes)",
-    "email": "relakkes@gmail.com",
-    "url": "https://github.com/NanmiCoder"
+    "name": "Tannanyan",
+    "url": "https://github.com/Tannanyan"
   },
-  "homepage": "https://github.com/NanmiCoder/dsh-agent-teams#readme",
+  "homepage": "https://github.com/Tannanyan/DSH-Agent-loop#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NanmiCoder/dsh-agent-teams.git"
+    "url": "git+https://github.com/Tannanyan/DSH-Agent-loop.git"
   },
   "bugs": {
-    "url": "https://github.com/NanmiCoder/dsh-agent-teams/issues"
+    "url": "https://github.com/Tannanyan/DSH-Agent-loop/issues"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "agent-teams",
+    "dsh-agent-loop",
     "multi-agent",
     "subagent",
     "ai-agent",
@@ -82,7 +83,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
     "sync:skill": "node scripts/sync-skill.mjs",
     "verify:skill": "node scripts/sync-skill.mjs --check",
-    "verify": "node scripts/verify.mjs && pnpm verify:skill",
+    "verify:runtime": "node scripts/verify-runtime-state.mjs",
+    "verify": "pnpm verify:runtime && node scripts/verify.mjs && pnpm verify:skill",
     "prepublishOnly": "pnpm build && pnpm verify"
   },
   "dependencies": {},

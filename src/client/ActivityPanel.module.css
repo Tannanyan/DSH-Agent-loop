@@ -1,26 +1,26 @@
-/* AgentTeams top-right command panel. Relationship lines are semantic: captain
+/* DSH-Agent-loop top-right command panel. Relationship lines are semantic: captain
    delegation runs vertically through member rows; task dependencies run left
    to right by precomputed depth. All surfaces follow DSH design tokens. */
 
 :global(html) {
-  --agent-teams-panel-width: 388px;
+  --dsh-agent-loop-panel-width: 388px;
   /* Follow the better-sidebar plugin's width variable (0 when collapsed or
      when the plugin is absent), so the panel shifts left of that sidebar
-     instead of overlapping it. The layout shift (--agent-teams-panel-shift)
+     instead of overlapping it. The layout shift (--dsh-agent-loop-panel-shift)
      stays constant: both the panel and the conversation column move by the
      same amount, so their relative position is unchanged. */
-  --agent-teams-panel-right: calc(18px + var(--dsh-sidebar-width, 0px));
-  --agent-teams-panel-gap: 14px;
-  --agent-teams-panel-shift: calc(var(--agent-teams-panel-width) + 18px + var(--agent-teams-panel-gap));
+  --dsh-agent-loop-panel-right: calc(18px + var(--dsh-sidebar-width, 0px));
+  --dsh-agent-loop-panel-gap: 14px;
+  --dsh-agent-loop-panel-shift: calc(var(--dsh-agent-loop-panel-width) + 18px + var(--dsh-agent-loop-panel-gap));
 }
 
 /* The web shell owns no top-right slot. While this body-portal panel is open,
    its global marker lets only the center conversation column yield room. The
    sidebar stays anchored; the transcript and sticky composer share one smooth
    width transition because both live under the same conversation root. */
-:global(html[data-agent-teams-panel-open]) :global([data-phase='active']) {
+:global(html[data-dsh-agent-loop-panel-open]) :global([data-phase='active']) {
   box-sizing: border-box;
-  padding-right: var(--agent-teams-panel-shift);
+  padding-right: var(--dsh-agent-loop-panel-shift);
 }
 
 :global([data-phase='active']) {
@@ -31,7 +31,7 @@
 .badge {
   position: fixed;
   top: 64px;
-  right: var(--agent-teams-panel-right);
+  right: var(--dsh-agent-loop-panel-right);
   z-index: 2147483000;
   display: inline-flex;
   align-items: center;
@@ -81,7 +81,7 @@
 .badgeDot[data-busy='true'],
 .panelDot[data-busy='true'] {
   background: var(--dsw-alias-state-business-primary);
-  animation: agentTeamsPulse 1.25s ease-in-out infinite;
+  animation: dshAgentLoopPulse 1.25s ease-in-out infinite;
 }
 
 .badgeCount,
@@ -96,11 +96,11 @@
 .panel {
   position: fixed;
   top: 64px;
-  right: var(--agent-teams-panel-right);
+  right: var(--dsh-agent-loop-panel-right);
   z-index: 2147483000;
   display: flex;
   flex-direction: column;
-  width: min(var(--agent-teams-panel-width), calc(100vw - 24px));
+  width: min(var(--dsh-agent-loop-panel-width), calc(100vw - 24px));
   /* Portal 浮层的包含块即视口（工作区父容器）：高度上限取父容器的 70%。 */
   max-height: 70dvh;
   box-sizing: border-box;
@@ -112,15 +112,15 @@
   box-shadow:
     0 12px 32px color-mix(in srgb, var(--dsw-alias-label-primary) 12%, transparent),
     0 32px 72px color-mix(in srgb, var(--dsw-alias-label-primary) 16%, transparent);
-  animation: agentTeamsPanelIn 180ms ease-out;
+  animation: dshAgentLoopPanelIn 180ms ease-out;
 }
 
-@keyframes agentTeamsPanelIn {
+@keyframes dshAgentLoopPanelIn {
   from { opacity: 0; transform: translateY(-6px) scale(0.99); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes agentTeamsPulse {
+@keyframes dshAgentLoopPulse {
   0%, 100% { opacity: 0.42; }
   50% { opacity: 1; }
 }
@@ -446,10 +446,10 @@
   border: 1px solid var(--dsw-alias-state-business-primary);
   border-radius: 50%;
   content: '';
-  animation: agentTeamsRing 1.5s ease-out infinite;
+  animation: dshAgentLoopRing 1.5s ease-out infinite;
 }
 
-@keyframes agentTeamsRing {
+@keyframes dshAgentLoopRing {
   0% { opacity: 0.82; transform: scale(0.94); }
   75%, 100% { opacity: 0; transform: scale(1.18); }
 }
@@ -478,28 +478,28 @@
 }
 
 .stateArt[data-activity='working'] {
-  animation: agentTeamsFloat 2.4s ease-in-out infinite;
+  animation: dshAgentLoopFloat 2.4s ease-in-out infinite;
 }
 
 .stateArt[data-activity='idle'] {
-  animation: agentTeamsBreathe 4.2s ease-in-out infinite;
+  animation: dshAgentLoopBreathe 4.2s ease-in-out infinite;
 }
 
 .stateArt[data-activity='unknown'] {
-  animation: agentTeamsThink 2.8s ease-in-out infinite;
+  animation: dshAgentLoopThink 2.8s ease-in-out infinite;
 }
 
-@keyframes agentTeamsFloat {
+@keyframes dshAgentLoopFloat {
   0%, 100% { transform: translateY(0) rotate(-4deg); }
   50% { transform: translateY(-2px) rotate(4deg); }
 }
 
-@keyframes agentTeamsBreathe {
+@keyframes dshAgentLoopBreathe {
   0%, 100% { opacity: 0.82; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.06); }
 }
 
-@keyframes agentTeamsThink {
+@keyframes dshAgentLoopThink {
   0%, 100% { transform: rotate(-7deg); }
   50% { transform: rotate(7deg); }
 }
@@ -922,10 +922,10 @@
 
 @media (max-width: 960px) {
   :global(html) {
-    --agent-teams-main-shift: 0px;
+    --dsh-agent-loop-main-shift: 0px;
   }
 
-  :global(html[data-agent-teams-panel-open]) :global([data-phase='active']) {
+  :global(html[data-dsh-agent-loop-panel-open]) :global([data-phase='active']) {
     padding-right: 0;
   }
 }
@@ -933,7 +933,7 @@
 @media (max-width: 640px) {
   :global(html) {
     /* Keep the narrow-screen inset while still clearing the better-sidebar. */
-    --agent-teams-panel-right: calc(10px + var(--dsh-sidebar-width, 0px));
+    --dsh-agent-loop-panel-right: calc(10px + var(--dsh-sidebar-width, 0px));
   }
 
   .panel {

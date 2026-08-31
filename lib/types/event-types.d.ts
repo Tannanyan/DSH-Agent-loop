@@ -1,5 +1,5 @@
 /**
- * AgentTeams session event types — pure types only, zero imports.
+ * DSH-Agent-loop session event types — pure types only, zero imports.
  *
  * This file intentionally imports nothing: both the host program (the
  * emitter in `events.ts`) and the browser program (the Conversation Node
@@ -7,10 +7,10 @@
  * declaration merge without pulling in host-side `Context` augmentations
  * (dsh-session's index declares `Context.sessions: SessionStore`, which
  * collides with the browser runtime's `ISessions` under the same name).
- * @module dsh-agent-teams/event-types
+ * @module dsh-agent-loop/event-types
  */
 /** Opens one team record: the captain created the team. */
-export interface AgentTeamsTeamCreatedData {
+export interface DshAgentLoopTeamCreatedData {
     readonly teamId: string;
     /** The captain session that owns this team (UI follows it). */
     readonly captainSessionId: string;
@@ -18,19 +18,19 @@ export interface AgentTeamsTeamCreatedData {
     readonly description?: string;
 }
 /** Records one member after its continuable subagent is spawned. */
-export interface AgentTeamsMemberAddedData {
+export interface DshAgentLoopMemberAddedData {
     readonly teamId: string;
     readonly memberId: string;
     readonly name: string;
     readonly role?: string;
 }
 /** Marks one member removed. */
-export interface AgentTeamsMemberRemovedData {
+export interface DshAgentLoopMemberRemovedData {
     readonly teamId: string;
     readonly memberId: string;
 }
 /** Records one task in the team's task list. */
-export interface AgentTeamsTaskCreatedData {
+export interface DshAgentLoopTaskCreatedData {
     readonly teamId: string;
     readonly taskId: string;
     readonly subject: string;
@@ -38,7 +38,7 @@ export interface AgentTeamsTaskCreatedData {
     readonly assignee?: string;
 }
 /** Records one task status/assignee/output transition. */
-export interface AgentTeamsTaskUpdatedData {
+export interface DshAgentLoopTaskUpdatedData {
     readonly teamId: string;
     readonly taskId: string;
     readonly status: string;
@@ -46,11 +46,11 @@ export interface AgentTeamsTaskUpdatedData {
     readonly output?: string;
 }
 /** Closes one team record: the team was deleted. */
-export interface AgentTeamsTeamDeletedData {
+export interface DshAgentLoopTeamDeletedData {
     readonly teamId: string;
 }
 /** Records one mailbox message sent between team agents. */
-export interface AgentTeamsMessageSentData {
+export interface DshAgentLoopMessageSentData {
     readonly teamId: string;
     readonly messageId: string;
     /** `captain` or a member name. */
@@ -66,38 +66,38 @@ declare module '@deepseek-ai/dsh-session/types' {
          * Opens one team record.
          * @param data - stable team identity and display name.
          */
-        'agent-teams/team-created': AgentTeamsTeamCreatedData;
+        'dsh-agent-loop/team-created': DshAgentLoopTeamCreatedData;
         /**
          * Records one team member.
          * @param data - team identity, member child session, and display identity.
          */
-        'agent-teams/member-added': AgentTeamsMemberAddedData;
+        'dsh-agent-loop/member-added': DshAgentLoopMemberAddedData;
         /**
          * Records one member removal.
          * @param data - team identity and the member's child session id.
          */
-        'agent-teams/member-removed': AgentTeamsMemberRemovedData;
+        'dsh-agent-loop/member-removed': DshAgentLoopMemberRemovedData;
         /**
          * Records one task creation.
          * @param data - team identity, task id, subject, dependencies, assignee.
          */
-        'agent-teams/task-created': AgentTeamsTaskCreatedData;
+        'dsh-agent-loop/task-created': DshAgentLoopTaskCreatedData;
         /**
          * Records one task transition.
          * @param data - team identity, task id, and the new status/assignee/output.
          */
-        'agent-teams/task-updated': AgentTeamsTaskUpdatedData;
+        'dsh-agent-loop/task-updated': DshAgentLoopTaskUpdatedData;
         /**
          * Records one mailbox message.
          * @param data - team identity, sender, recipient, and content.
          */
-        'agent-teams/message-sent': AgentTeamsMessageSentData;
+        'dsh-agent-loop/message-sent': DshAgentLoopMessageSentData;
         /**
          * Closes one team record after deletion.
          * @param data - stable team identity.
          */
-        'agent-teams/team-deleted': AgentTeamsTeamDeletedData;
+        'dsh-agent-loop/team-deleted': DshAgentLoopTeamDeletedData;
     }
 }
-/** The full set of `agent-teams/*` event names. */
-export type AgentTeamsEventType = 'agent-teams/team-created' | 'agent-teams/member-added' | 'agent-teams/member-removed' | 'agent-teams/task-created' | 'agent-teams/task-updated' | 'agent-teams/message-sent' | 'agent-teams/team-deleted';
+/** The full set of `dsh-agent-loop/*` event names. */
+export type DshAgentLoopEventType = 'dsh-agent-loop/team-created' | 'dsh-agent-loop/member-added' | 'dsh-agent-loop/member-removed' | 'dsh-agent-loop/task-created' | 'dsh-agent-loop/task-updated' | 'dsh-agent-loop/message-sent' | 'dsh-agent-loop/team-deleted';

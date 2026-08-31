@@ -1,4 +1,4 @@
-/** Browser plugin for the AgentTeams activity floater and conversation card. */
+/** Browser plugin for the DSH-Agent-loop activity floater and conversation card. */
 import type { ClientContext } from '@deepseek-ai/dsh-client-runtime/client';
 /** Required services: conversation nodes, slots, and sessions navigation. */
 export declare const inject: string[];

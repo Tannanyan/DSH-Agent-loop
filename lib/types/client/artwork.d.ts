@@ -2,12 +2,12 @@
  * Shared whale artwork lookup for the activity panel and the conversation
  * card: role keywords map to the packaged role images; the captain always
  * uses the lead whale.
- * @module dsh-agent-teams/client/artwork
+ * @module dsh-agent-loop/client/artwork
  */
 /** Artwork route prefix served by the plugin host half. */
-export declare const ART_BASE = "/plugins/dsh-agent-teams/assets/";
+export declare const ART_BASE = "/plugins/dsh-agent-loop/assets/";
 /** Captain artwork (always the lead whale). */
-export declare const LEAD_ART = "/plugins/dsh-agent-teams/assets/team-lead.png";
+export declare const LEAD_ART = "/plugins/dsh-agent-loop/assets/team-lead.png";
 /** Status action artwork per member activity. */
 export declare const ACTION_ART: Record<'working' | 'idle' | 'unknown', string>;
 /**
